@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Parte 8.3 · Caos: apago una dependencia a la vez, observo el efecto y mido cuánto tarda en recuperarse.
-# Uso: parte8-caos.sh [rabbitmq|redis|carrier|db]  (sin argumento: los cuatro)
+# Caos: apago una dependencia a la vez, observo el efecto y mido cuánto tarda en recuperarse.
+# Uso: chaos.sh [rabbitmq|redis|carrier|db]  (sin argumento: los cuatro)
 source "$(dirname "$0")/_lib.sh"
 PSQL="docker compose exec -T db psql -U logistpulse -X -q -tA"
 req() { curl -s -o /tmp/c.json -w '%{http_code} en %{time_total} s' "$@"; }

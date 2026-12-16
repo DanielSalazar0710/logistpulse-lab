@@ -14,7 +14,7 @@ public class RabbitTopology {
     public static final String DISPATCHED_DLQ = "orders.dispatched.dlq";
 
     /**
-     * Parte 7.5: un mensaje que falla en el intento y en los 3 reintentos del listener ya no vuelve a la cola en bucle:
+     * un mensaje que falla en el intento y en los 3 reintentos del listener ya no vuelve a la cola en bucle:
      * se rechaza sin reencolar y RabbitMQ lo manda a la dead-letter queue para revisarlo a mano.
      */
     @Bean

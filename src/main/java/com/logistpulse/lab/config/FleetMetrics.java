@@ -30,14 +30,14 @@ public class FleetMetrics implements MeterBinder {
         Gauge.builder("logistpulse.robots.busy", robots, r -> r.countByStatus(RobotStatus.BUSY))
                 .description("AMR en misión").register(registry);
 
-        // Reto Parte 8.6: pedidos por estado (una serie por estado: logistpulse_orders_by_status{status="..."})
+        // pedidos por estado (una serie por estado: logistpulse_orders_by_status{status="..."})
         for (OrderStatus st : OrderStatus.values()) {
             Gauge.builder("logistpulse.orders.by.status", orders, o -> o.countByStatus(st))
                     .tag("status", st.name())
                     .description("Pedidos en cada estado").register(registry);
         }
 
-        // Parte 8.5: antigüedad del pedido que lleva más tiempo en DISPATCHED (0 si no hay). Si el evento se
+        // antigüedad del pedido que lleva más tiempo en DISPATCHED (0 si no hay). Si el evento se
         // perdiera o la flota se detuviera, este valor crece sin parar: es la base del tercer SLO.
         Gauge.builder("logistpulse.orders.dispatched.oldest.age", orders, o -> {
                     Instant oldest = o.oldestDispatchedAt();

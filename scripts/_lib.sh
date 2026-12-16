@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Utilidades para las demostraciones del laboratorio: imprime cada comando antes de ejecutarlo.
+# Utilidades para las scripts de demostración: imprime cada comando antes de ejecutarlo.
 HOST="${HOST:-http://localhost:8080}"
 J='Content-Type: application/json'
 say() { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }

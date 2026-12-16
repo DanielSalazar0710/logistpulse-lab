@@ -15,10 +15,10 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 /**
- * Cliente del transportista externo (en el laboratorio lo simula WireMock).
+ * Cliente del transportista externo (en local lo simula WireMock).
  * Si el servicio falla o tarda más de 2 s, devuelve vacío y el llamador usa un ETA local (degradación elegante).
  *
- * Reto Parte 6.4: reintento con backoff exponencial (máx. 2 reintentos: 200 ms y 400 ms) SOLO para errores 5xx,
+ * reintento con backoff exponencial (máx. 2 reintentos: 200 ms y 400 ms) SOLO para errores 5xx,
  * que suelen ser transitorios. No se reintenta:
  *   - un 4xx: es un error de la petición, repetirla da el mismo resultado;
  *   - un timeout o conexión rechazada: ya costó hasta 2 s; reintentar triplicaría la latencia del despacho

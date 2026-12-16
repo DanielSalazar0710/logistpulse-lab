@@ -12,7 +12,7 @@ import java.util.PriorityQueue;
  * A* sobre la grilla del almacén con costos por celda.
  * <ul>
  *   <li>4 vecinos (por defecto): heurística Manhattan, admisible porque el costo mínimo de una celda es 1.</li>
- *   <li>8 vecinos (reto Parte 5.4): las diagonales cuestan √2 × costo de la celda y la heurística es la distancia
+ *   <li>8 vecinos: las diagonales cuestan √2 × costo de la celda y la heurística es la distancia
  *       octil, también admisible con costo mínimo 1. No se permite "cortar esquinas" entre dos estanterías.</li>
  * </ul>
  */

@@ -14,12 +14,12 @@ import org.springframework.stereotype.Component;
 /**
  * Simula la flota: al recibir el evento, el robot sale y el pedido pasa a IN_TRANSIT.
  *
- * Parte 7.5 · Consumidor idempotente. Con el Outbox la entrega es "al menos una vez", así que el mismo evento
+ * Consumidor idempotente. Con el Outbox la entrega es "al menos una vez", así que el mismo evento
  * puede llegar dos veces. Antes, el segundo intento lanzaba "Transición ilegal IN_TRANSIT → IN_TRANSIT", el
  * mensaje volvía a la cola y se reentregaba miles de veces por segundo (mensaje venenoso). Ahora la transición
  * es condicional (solo si el pedido sigue DISPATCHED): procesar el evento N veces deja el mismo resultado que 1.
  *
- * Parte 7.2: lab.fleet.auto-startup=false arranca la API sin consumidor para ver cómo se acumulan los mensajes.
+ * lab.fleet.auto-startup=false arranca la API sin consumidor para ver cómo se acumulan los mensajes.
  */
 @Component
 @ConditionalOnProperty(name = "lab.messaging.enabled", havingValue = "true")

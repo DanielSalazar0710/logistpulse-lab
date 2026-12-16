@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Parte 1.3: errores de Bean Validation (@Valid en los recursos) → 400 con la lista de campos inválidos.
+ * errores de Bean Validation (@Valid en los recursos) → 400 con la lista de campos inválidos.
  * Sin este mapper Jersey usa su ValidationExceptionMapper, que responde 400 sin cuerpo útil para el cliente.
  */
 @Provider

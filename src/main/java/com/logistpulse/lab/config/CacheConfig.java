@@ -13,7 +13,7 @@ import org.springframework.cache.interceptor.CacheResolver;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Parte 8.3 (caos con Redis): la caché de rutas es una optimización, no una dependencia crítica.
+ * Caos con Redis: la caché de rutas es una optimización, no una dependencia crítica.
  * Sin este manejador, con Redis caído cada GET /api/routes y cada despacho esperaban el timeout y respondían 500.
  * Ahora un error de la caché se registra, se cuenta en logistpulse_cache_errors_total y se trata como un
  * cache-miss: la ruta se calcula con A* y la API sigue respondiendo (más lenta, pero disponible).

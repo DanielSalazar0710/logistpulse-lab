@@ -1,4 +1,4 @@
--- V3 (Parte 4.3 + proyecto de cierre): invariantes que antes solo garantizaba el código Java.
+-- V3: invariantes que antes solo garantizaba el código Java.
 
 -- I1. Un pedido en misión (DISPATCHED / IN_TRANSIT) siempre tiene AMR asignado.
 ALTER TABLE orders ADD CONSTRAINT ck_orders_mision_con_robot

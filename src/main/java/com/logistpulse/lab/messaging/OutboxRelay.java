@@ -17,12 +17,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Parte 7.4 · Relay del Outbox: cada segundo toma los eventos pendientes, los publica en RabbitMQ y los marca
+ * Relay del Outbox: cada segundo toma los eventos pendientes, los publica en RabbitMQ y los marca
  * como enviados. Si el broker no responde, el lote se corta y se reintenta en la siguiente vuelta: los eventos
  * esperan en la base, no se pierden.
  *
  * Garantía: "al menos una vez". Si el proceso cae justo después de publicar y antes del commit que marca sent_at,
- * el evento se volverá a publicar; por eso el consumidor (FleetListener) es idempotente (Parte 7.5).
+ * el evento se volverá a publicar; por eso el consumidor (FleetListener) es idempotente.
  *
  * Con lab.messaging.enabled=false (modo lite) no hay broker: se escribe en el log y se marca como enviado.
  */

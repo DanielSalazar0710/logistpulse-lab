@@ -73,7 +73,7 @@ public class OrderResource {
         return Response.created(location).entity(linked(created, uri)).build();   // 201 + Location
     }
 
-    /** Parte 1.2: solo se pueden borrar pedidos CREATED → 204; en otro estado 409; si no existe 404. */
+    /** solo se pueden borrar pedidos CREATED → 204; en otro estado 409; si no existe 404. */
     @DELETE
     @Path("/{id}")
     public Response delete(@PathParam("id") Long id) {

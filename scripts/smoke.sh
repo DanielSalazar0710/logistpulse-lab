@@ -36,7 +36,7 @@ sleep 1; curl -s "$HOST/api/orders/1" | head -c 400; echo
 say "9. Entregar pedido 1 (si ya está IN_TRANSIT)"
 code -X POST -H "$J" -d '{"to":"DELIVERED"}' "$HOST/api/orders/1/transitions"; echo
 
-say "10. Métricas del laboratorio"
+say "10. Métricas de la aplicación"
 curl -s "$HOST/actuator/prometheus" | grep -E '^logistpulse_' | head -20
 
 echo; echo "Smoke test terminado."

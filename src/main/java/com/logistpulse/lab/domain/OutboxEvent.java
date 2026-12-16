@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 
 /**
- * Parte 7.4 · Patrón Outbox: el evento se guarda en la MISMA transacción que el cambio de estado del pedido.
+ * Patrón Outbox: el evento se guarda en la MISMA transacción que el cambio de estado del pedido.
  * O se confirman los dos o ninguno; un proceso aparte (OutboxRelay) lo publica después en RabbitMQ.
  */
 @Entity

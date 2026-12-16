@@ -17,7 +17,7 @@ import java.time.Instant;
 /** "order" es palabra reservada en SQL, por eso la tabla se llama orders. */
 @Entity
 /*
- * Parte 2.3: índice sobre status. Los listados filtran por estado (GET /api/orders?status=...) y las
+ * índice sobre status. Los listados filtran por estado (GET /api/orders?status=...) y las
  * invariantes de la flota se consultan por estado; sin índice cada filtro es un recorrido completo de la tabla,
  * que crece sin límite (los pedidos DELIVERED nunca se borran).
  */
@@ -52,7 +52,7 @@ public class Order {
     @Column(nullable = false)
     private Instant createdAt = Instant.now();
 
-    /** Parte 8.5: momento del despacho, para medir cuánto tiempo pasa un pedido en DISPATCHED. */
+    /** momento del despacho, para medir cuánto tiempo pasa un pedido en DISPATCHED. */
     private Instant dispatchedAt;
 
     @Version

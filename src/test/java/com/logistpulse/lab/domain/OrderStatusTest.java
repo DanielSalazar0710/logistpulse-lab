@@ -37,7 +37,7 @@ class OrderStatusTest {
         assertThat(RETURNED.next()).isEmpty();
     }
 
-    // ---- Parte 4.1: estado RETURNED ----
+    // ---- estado RETURNED ----
 
     @Test
     void deliveredOrderCanBeReturned() {

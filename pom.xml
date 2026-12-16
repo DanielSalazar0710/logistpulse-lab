@@ -15,7 +15,7 @@
   <artifactId>logistpulse-lab</artifactId>
   <version>1.0.0</version>
   <name>logistpulse-lab</name>
-  <description>Laboratorio LOGISTPULSE: API REST con Jersey, JPA, Redis, RabbitMQ y observabilidad</description>
+  <description>LOGISTPULSE: API REST con Jersey, JPA, Redis, RabbitMQ y observabilidad</description>
 
   <properties>
     <java.version>21</java.version>
@@ -59,7 +59,7 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-actuator</artifactId>
     </dependency>
-    <!-- Parte 8: sin esto Jersey NO publica http_server_requests (el panel HTTP del dashboard salía vacío) -->
+    <!-- Sin esto Jersey NO publica http_server_requests (el panel HTTP del dashboard salía vacío) -->
     <dependency>
       <groupId>org.glassfish.jersey.ext</groupId>
       <artifactId>jersey-micrometer</artifactId>

@@ -147,7 +147,7 @@
     {
       "id": 7,
       "type": "timeseries",
-      "title": "Latencia p95 por endpoint (Parte 8.4)",
+      "title": "Latencia p95 por endpoint",
       "gridPos": {
         "x": 12,
         "y": 16,
@@ -175,7 +175,7 @@
     {
       "id": 8,
       "type": "timeseries",
-      "title": "Pedidos por estado (reto 8.6)",
+      "title": "Pedidos por estado",
       "gridPos": {
         "x": 0,
         "y": 24,

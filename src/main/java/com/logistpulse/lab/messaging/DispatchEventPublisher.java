@@ -7,7 +7,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Parte 7.4 · Ya no publica "después del commit": registra el evento en la tabla outbox_event dentro de la
+ * Ya no publica "después del commit": registra el evento en la tabla outbox_event dentro de la
  * transacción del despacho (Propagation.MANDATORY: llamarlo fuera de una transacción es un error de programación).
  *
  * Antes (afterCommit) quedaba una ventana: commit hecho y envío fallido o proceso caído = evento perdido, pedido

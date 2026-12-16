@@ -27,7 +27,7 @@ public class RobotResource {
         return service.list();
     }
 
-    /** Parte 1.1: detalle de un AMR; 404 si no existe (ApiException → ApiExceptionMapper). */
+    /** detalle de un AMR; 404 si no existe (ApiException → ApiExceptionMapper). */
     @GET
     @Path("/{id}")
     public RobotDto get(@PathParam("id") Long id) {

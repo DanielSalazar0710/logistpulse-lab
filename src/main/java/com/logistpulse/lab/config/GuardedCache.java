@@ -6,7 +6,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.cache.Cache;
 
 /**
- * Parte 8.3 · "Cortacircuitos" mínimo alrededor de la caché de rutas.
+ * "Cortacircuitos" mínimo alrededor de la caché de rutas.
  *
  * Con Redis apagado, cada operación tardaba varios segundos (el nombre "redis" deja de resolverse en el DNS de Docker
  * y la resolución espera su timeout) aunque el error luego se tratara como cache-miss. Tras el primer fallo el

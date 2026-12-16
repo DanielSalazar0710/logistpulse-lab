@@ -10,7 +10,7 @@ import java.util.List;
  */
 public final class WarehouseGrid {
 
-    /** Parte 5.3: costo de cruzar la zona congestionada (antes 5). Debe ser >= 1 para que Manhattan sea admisible. */
+    /** costo de cruzar la zona congestionada (antes 5). Debe ser >= 1 para que Manhattan sea admisible. */
     public static final int CONGESTED_COST = 2;
 
     private final List<String> rows;

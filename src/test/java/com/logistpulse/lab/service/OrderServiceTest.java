@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.transaction.PlatformTransactionManager;
 
 /**
- * Parte 9.2 · Pruebas unitarias de OrderService.dispatch con Mockito (sin Spring, sin base de datos).
+ * Pruebas unitarias de OrderService.dispatch con Mockito (sin Spring, sin base de datos).
  * El PlatformTransactionManager es un mock: TransactionTemplate ejecuta el callback igual, sin transacción real.
  */
 class OrderServiceTest {

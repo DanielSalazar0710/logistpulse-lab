@@ -45,7 +45,7 @@ class AStarPathfinderTest {
 
     @Test
     void withCost2CrossingTheZoneBecomesCheaper() {
-        // Parte 5.3: de (4,4) a (6,4) cruzar cuesta 2+2 = 4; rodear por la fila 5 cuesta 1+1+1+2 = 5.
+        // de (4,4) a (6,4) cruzar cuesta 2+2 = 4; rodear por la fila 5 cuesta 1+1+1+2 = 5.
         // Con el costo original (5) era al revés: cruzar 10 y rodear 8.
         RouteDto r = finder.find(new Point(4, 4), new Point(6, 4)).orElseThrow();
         assertThat(r.cost()).isEqualTo(4);
@@ -68,7 +68,7 @@ class AStarPathfinderTest {
         }
     }
 
-    // ---- Reto 5.4: 8 vecinos ----
+    // ---- 8 vecinos ----
 
     private final AStarPathfinder diagonalFinder = new AStarPathfinder(grid, true);
 

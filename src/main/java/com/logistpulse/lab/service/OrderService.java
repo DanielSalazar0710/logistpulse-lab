@@ -59,7 +59,7 @@ public class OrderService {
         this.planner = planner;
         this.carrier = carrier;
         this.events = events;
-        this.created = // Parte 8: "logistpulse.orders.created" se exportaba como logistpulse_orders_total (Prometheus reserva el
+        this.created = // "logistpulse.orders.created" se exportaba como logistpulse_orders_total (Prometheus reserva el
         // sufijo _created) y el panel que buscaba logistpulse_orders_created_total salía vacío.
         Counter.builder("logistpulse.orders.registered").description("Pedidos creados").register(registry);
         this.dispatched = Counter.builder("logistpulse.orders.dispatched").description("Pedidos despachados").register(registry);
@@ -91,10 +91,10 @@ public class OrderService {
         return OrderDto.from(find(id));
     }
 
-    /** Tamaño máximo de página: lo impone el servicio, no solo el recurso (ver Parte 3, reto). */
+    /** Tamaño máximo de página: lo impone el servicio, no solo el recurso. */
     public static final int MAX_PAGE_SIZE = 100;
 
-    /** Parte 3.2: lista blanca de campos ordenables → propiedad de la entidad. El cliente nunca ve nombres internos. */
+    /** lista blanca de campos ordenables → propiedad de la entidad. El cliente nunca ve nombres internos. */
     static final Map<String, String> SORTABLE = Map.of(
             "id", "id",
             "code", "code",
@@ -154,7 +154,7 @@ public class OrderService {
     /**
      * CREATED → DISPATCHED: asigna el AMR libre con batería suficiente, calcula ruta y ETA y publica el evento.
      *
-     * Parte 6.3 (refactor de la "trampa deliberada"): antes todo ocurría dentro de una sola @Transactional y la
+     * Refactor: antes todo ocurría dentro de una sola @Transactional y la
      * llamada HTTP al transportista (hasta 2 s, más reintentos) retenía una conexión de la pool y la transacción
      * abierta ("idle in transaction" en Postgres). Ahora son tres fases:
      *   1. transacción corta de solo lectura: valida el estado y que haya AMR (falla rápido, sin tocar la red);
@@ -188,7 +188,7 @@ public class OrderService {
             order.setDispatchedAt(java.time.Instant.now());
             robot.setStatus(RobotStatus.BUSY);
             dispatched.increment();
-            events.publish(order.getId());          // Parte 7.4: al outbox, en esta misma transacción
+            events.publish(order.getId());          // al outbox, en esta misma transacción
             return OrderDto.from(order);
         });
     }
@@ -206,7 +206,7 @@ public class OrderService {
     }
 
     /**
-     * Parte 7.5: DISPATCHED → IN_TRANSIT solo si el pedido sigue DISPATCHED. Devuelve false (sin excepción) si el
+     * DISPATCHED → IN_TRANSIT solo si el pedido sigue DISPATCHED. Devuelve false (sin excepción) si el
      * evento es duplicado o llegó tarde, para que el consumidor confirme el mensaje y no lo reencole.
      */
     @Transactional

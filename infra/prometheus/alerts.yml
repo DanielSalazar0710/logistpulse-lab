@@ -1,4 +1,4 @@
-# Reto Parte 8.6 y SLOs de la Parte 8.5. Se ven en Prometheus -> Alerts (http://localhost:9090/alerts).
+# Alertas de flota y SLOs. Se ven en Prometheus -> Alerts (http://localhost:9090/alerts).
 groups:
   - name: logistpulse
     rules:

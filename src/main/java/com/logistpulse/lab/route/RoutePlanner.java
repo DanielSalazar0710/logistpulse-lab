@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * Planificador de rutas. El resultado se cachea (Redis en el perfil docker, memoria en local);
  * el Timer solo mide los cálculos reales, es decir, los cache-miss.
  *
- * Reto Parte 5.5 (invalidación): la clave incluye la versión del plano ({@link WarehouseGrid#version()}),
+ * Invalidación: la clave incluye la versión del plano ({@link WarehouseGrid#version()}),
  * una huella de las filas y de los costos. Si cambia el plano o un costo, cambia la clave y las rutas viejas
  * dejan de leerse solas; además el TTL de Redis (10 min) las borra después.
  */
@@ -47,7 +47,7 @@ public class RoutePlanner {
         return compute(finder, from, to);
     }
 
-    /** Reto Parte 5.4: rutas con 8 vecinos (diagonales con costo √2). */
+    /** rutas con 8 vecinos (diagonales con costo √2). */
     @Cacheable(cacheNames = "routes",
                key = "#root.target.gridVersion() + ':8:' + #from.x() + ':' + #from.y() + '>' + #to.x() + ':' + #to.y()")
     public RouteDto planDiagonal(Point from, Point to) {

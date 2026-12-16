@@ -1,4 +1,4 @@
-# Stack completo del laboratorio LOGISTPULSE.
+# Stack completo de LOGISTPULSE.
 #   docker compose up -d --build          -> todo
 #   docker compose up -d carrier-mock     -> solo el transportista simulado (modo lite híbrido)
 services:
@@ -62,7 +62,7 @@ services:
       FLEET_AUTO_STARTUP: ${FLEET_AUTO_STARTUP:-true}
     ports:
       - "8080:8080"
-    # Reto Parte 9.4: la guía asume que la imagen JRE no trae curl (la versión actual sí lo trae, pero no conviene
+    # Healthcheck: se suele asumir que la imagen JRE no trae curl (la versión actual sí lo trae, pero no conviene
     # depender de eso: una imagen más mínima lo quitaría). Solo usamos bash: /dev/tcp abre un socket TCP y se envía
     # una petición HTTP/1.0 a mano. Se usa liveness (no /actuator/health): si Redis o RabbitMQ caen, la API sigue
     # viva y no debe marcarse unhealthy ni reiniciarse por una dependencia externa.
